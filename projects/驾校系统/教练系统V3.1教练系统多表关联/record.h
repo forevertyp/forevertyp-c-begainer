@@ -5,7 +5,12 @@
 #include <stdlib.h>//malloc relloc()
 #include <string.h>//strncpy() strncpm() strcat()
 #include <time.h>//time() ctime()
+#ifdef _WIN32
+#include <windows.h>
+#define sleep(seconds) Sleep((seconds) * 1000)
+#else
 #include <unistd.h>//sleep()
+#endif
 
 #define UID_START 10001
 #define SCORE_MAX 100

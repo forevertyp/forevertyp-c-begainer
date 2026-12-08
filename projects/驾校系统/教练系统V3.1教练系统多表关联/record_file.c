@@ -1,27 +1,27 @@
 #include "record.h"
 
 //====================================================================================
-//=====================�ļ��������ܺ���========================
-//TODO:��Ϊ�����ƶ�ȡ����һ����֤��Ϣ��ȫ 
+//=====================文件操作功能函数========================
+//TODO:改为二进制读取，进一步保证信息安全 
 //=========================================================
-//��������ѧԱ��Ϣ���ļ�
+//保存所有学员信息到文件
 
 void save_to_file(Record *head){
 	if(empty(head))return;
 	
 	FILE *fp = fopen("students.txt","w");
 	if(fp==NULL){
-		printf("δ���ҵ��ļ���������\n");
+		printf("未能找到文件，请重试\n");
 		return;
 	}
 	
 	Record *p = head->next;
 	
 	while(p){
-		//��д�������Ϣ�ͣ���Ŀ���� !
+		//先写入基本信息和！科目数量 !
 		fprintf(fp,"%d %s %ld %d ",p->user_id,p->name,(long)(p->time),SUBJECT_COUNT);
 		
-		//д�����п�Ŀ�ķ�����״̬ 
+		//写入所有科目的分数和状态 
 		for(int i=0;i<SUBJECT_COUNT;i++){
 			fprintf(fp,"%d %d ",p->scores[i],(int)p->statuses[i]);
 		}
@@ -30,7 +30,7 @@ void save_to_file(Record *head){
 		p=p->next;
 	}
 	
-	printf("�ɹ���%d��ѧԱ��Ϣת��Ӳ��\n",get_linkList_len(head));
+	printf("成功将%d条学员信息转入硬盘\n",get_linkList_len(head));
 	fclose(fp);
 	
 	return;
@@ -38,17 +38,17 @@ void save_to_file(Record *head){
 //=========================================================
 
 //=========================================================
-//���ļ���ȡѧԱ��Ϣ
+//从文件读取学员信息
 Record *load_from_file(){
 	FILE *fp = fopen("students.txt","r");
 	if(fp==NULL){
-		printf("δ���ҵ��ļ���������\n");
+		printf("未能找到文件，请重试\n");
 		return NULL; 
 	}
 	
 	Record *head = (Record*)malloc(sizeof(Record));
 	if(head == NULL){
-		printf("��ʼ�����ɹ���������\n");
+		printf("初始化不成功，请重试\n");
 		return NULL; 
 	}
 	head->next = NULL;
@@ -62,7 +62,7 @@ Record *load_from_file(){
 	while(fscanf(fp,"%d %s %ld %d ",&uid,name,&t,&subject_count)==4){
 		Record *newNode = (Record*)malloc(sizeof(Record));
 		if(newNode==NULL){
-			printf("�ڴ����ʧ��,������\n");
+			printf("内存分配失败,请重试\n");
 			return NULL;
 		}
 		
@@ -71,7 +71,7 @@ Record *load_from_file(){
 		newNode->time = t;
 		newNode->next = NULL;
 		
-		//��ȡ��Ŀ����
+		//读取科目数据
 		for(int i = 0;i<subject_count;i++){
 			int score,status;
 			if(fscanf(fp,"%d %d",&score,&status)!=2){
@@ -94,7 +94,7 @@ Record *load_from_file(){
 		}
 	
 	}
-	printf("��Ӳ���ж�ȡ%d�����ݡ�\n",get_linkList_len(head));
+	printf("从硬盘中读取%d条数据。\n",get_linkList_len(head));
 	fclose(fp);
 	
 	return head;

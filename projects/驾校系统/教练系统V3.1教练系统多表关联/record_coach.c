@@ -1,13 +1,13 @@
 #include "record.h"
 
-//=========coach_»ù±¾º¯Êı=================
+//=========coach_åŸºæœ¬å‡½æ•°=================
 
 //====================================
-//³õÊ¼»¯½ÌÁ·Á´±í
+//åˆå§‹åŒ–æ•™ç»ƒé“¾è¡¨
 Coach *create_coach_linkList(){
 	Coach* coach_head = (Coach*)malloc(sizeof(Coach));
 	if(coach_head==NULL){
-		printf("½ÌÁ·Á´±íÎ´·ÖÅäÄÚ´æ\n");
+		printf("æ•™ç»ƒé“¾è¡¨æœªåˆ†é…å†…å­˜\n");
 		return NULL;
 	}
 	coach_head->next=NULL;
@@ -17,7 +17,7 @@ Coach *create_coach_linkList(){
 //====================================
 
 //====================================
-//freeµôcoachÁ´±í£¬±ÜÃâÄÚ´æĞ¹Â©
+//freeæ‰coaché“¾è¡¨ï¼Œé¿å…å†…å­˜æ³„æ¼
 void free_coach_linkList(Coach *coach_head){
 	
 	while(coach_head){
@@ -32,15 +32,15 @@ void free_coach_linkList(Coach *coach_head){
 //====================================
 
 //====================================
-//ÓÃÓÚÅĞ¶Ï¿ÕµÄcoachÁ´±í
+//ç”¨äºåˆ¤æ–­ç©ºçš„coaché“¾è¡¨
 int empty_coach(Coach *coach_head){
 	int ret=1;
 	if(coach_head==NULL){
-		printf("½ÌÁ·Á´±í²»´æÔÚ\n");
+		printf("æ•™ç»ƒé“¾è¡¨ä¸å­˜åœ¨\n");
 		ret = -1;
 	}
 	else if(coach_head->next==NULL){
-		printf("½ÌÁ·Á´±íÎª¿Õ\n");
+		printf("æ•™ç»ƒé“¾è¡¨ä¸ºç©º\n");
 	}
 	else ret = 0;
 	
@@ -49,7 +49,7 @@ int empty_coach(Coach *coach_head){
 //==================================== 
 
 //====================================
-//»ñÈ¡coachÁ´±íµÄ³¤¶È
+//è·å–coaché“¾è¡¨çš„é•¿åº¦
 int get_coach_linkList_len(Coach *coach_head){
 	if(empty_coach(coach_head))return 0;
 
@@ -65,17 +65,17 @@ int get_coach_linkList_len(Coach *coach_head){
 //==================================== 
 
 //==================================== 
-//Îª½ÌÁ·¸½ÉÏid
+//ä¸ºæ•™ç»ƒé™„ä¸Šid
 int get_cid(Coach* coach_head){
-	//ÎŞcoachÁ´±í 
+	//æ— coaché“¾è¡¨ 
 	if(coach_head==NULL){
-		printf("½ÌÁ·Á´±í³õÊ¼»¯Ê§°Ü\n");
+		printf("æ•™ç»ƒé“¾è¡¨åˆå§‹åŒ–å¤±è´¥\n");
 		return -1;
 	}
-	//ÓĞ±íÎŞÈË
+	//æœ‰è¡¨æ— äºº
 	else if(coach_head->next==NULL) return CID_START;
 	
-	//ÓĞÈË
+	//æœ‰äºº
 	else{
 		int max_cid=coach_head->next->coach_id;
 		Coach *p = coach_head->next;
@@ -92,27 +92,27 @@ int get_cid(Coach* coach_head){
 //===================================================
 
 
-//=========coach_Ìí¼Óº¯Êı=================
+//=========coach_æ·»åŠ å‡½æ•°=================
 
 //====================================
-//Î²²åÒ»¸öcoach½Úµã
+//å°¾æ’ä¸€ä¸ªcoachèŠ‚ç‚¹
 Coach* coach_tail_add_node(Coach* coach_head){
 	if(coach_head==NULL){
-		printf("½ÌÁ·Á´±í³õÊ¼»¯Ê§°Ü\n");
+		printf("æ•™ç»ƒé“¾è¡¨åˆå§‹åŒ–å¤±è´¥\n");
 		return NULL;
 	}
 	
 	Coach* coach_new_node = (Coach*)malloc(sizeof(Coach));
 	if(coach_new_node==NULL){
-		printf("ĞÂ½ÚµãÄÚ´æ·ÖÅäÊ§°Ü\n");
+		printf("æ–°èŠ‚ç‚¹å†…å­˜åˆ†é…å¤±è´¥\n");
 		return coach_head;
 	}
-	//¸³Öµ 
+	//èµ‹å€¼ 
 	coach_new_node->coach_id = get_cid(coach_head);
 	
-	printf("ÇëÊäÈë½ÌÁ·µÄĞÕÃû£º");
+	printf("è¯·è¾“å…¥æ•™ç»ƒçš„å§“åï¼š");
 	while(scanf("%19s",coach_new_node->coach_name)!=1){
-		printf("ÇëÊäÈëÕıÈ·µÄĞÕÃû£¡\n");
+		printf("è¯·è¾“å…¥æ­£ç¡®çš„å§“åï¼\n");
 		while(getchar()!='\n');
 	}
 	
@@ -124,10 +124,10 @@ Coach* coach_tail_add_node(Coach* coach_head){
 	
 	coach_new_node->next = NULL;
 
-	printf("ÕıÔÚÂ¼ÈëÖĞ...");
+	printf("æ­£åœ¨å½•å…¥ä¸­...");
 	sleep(SLEEP_SEC);
 		
-	//¹ÒÔØ
+	//æŒ‚è½½
 	if(coach_head->next==NULL){
 		coach_head->next=coach_new_node;
 	}else{
@@ -142,15 +142,15 @@ Coach* coach_tail_add_node(Coach* coach_head){
 //==================================================
 
 
-//=========coach_É¾³ıº¯Êı=================
+//=========coach_åˆ é™¤å‡½æ•°=================
 
 //====================================
-//¸ù¾İCIDÉ¾³ı½Úµã
+//æ ¹æ®CIDåˆ é™¤èŠ‚ç‚¹
 Coach* coach_cid_delete_node(Coach* coach_head){
 	if(empty_coach(coach_head))return coach_head;
 	
 	int cid=2000; 
-	printf("ÇëÊäÈëÄãÒªÉ¾³ıµÄ½ÌÁ·µÄid:");
+	printf("è¯·è¾“å…¥ä½ è¦åˆ é™¤çš„æ•™ç»ƒçš„id:");
 	safe_input_int(&cid,2001,get_cid(coach_head)-1);
 	
 	Coach* p = coach_head;
@@ -158,8 +158,8 @@ Coach* coach_cid_delete_node(Coach* coach_head){
 	while(p->next){
 		if(p->next->coach_id==cid){
 			is_found = 1;
-			printf("ÕÒµ½CID:¡¾%d¡¿ ĞÕÃûÎª%s µÄ¼İĞ£½ÌÁ·\n",cid,p->next->coach_name);
-			printf("ÕıÔÚÉ¾³ıÖĞ...\n");
+			printf("æ‰¾åˆ°CID:ã€%dã€‘ å§“åä¸º%s çš„é©¾æ ¡æ•™ç»ƒ\n",cid,p->next->coach_name);
+			printf("æ­£åœ¨åˆ é™¤ä¸­...\n");
 			sleep(SLEEP_SEC);
 			Coach* q = p->next;
 			p->next=q->next;
@@ -170,7 +170,7 @@ Coach* coach_cid_delete_node(Coach* coach_head){
 		}
 		p=p->next; 
 	
-	if(is_found==0)printf("Ã»ÓĞ²éµ½Õâ¸öÈË\n");
+	if(is_found==0)printf("æ²¡æœ‰æŸ¥åˆ°è¿™ä¸ªäºº\n");
 	return coach_head;
 }
 
@@ -179,15 +179,15 @@ Coach* coach_cid_delete_node(Coach* coach_head){
 //==================================================
 
 
-//=========coach_²éÑ¯º¯Êı=================
+//=========coach_æŸ¥è¯¢å‡½æ•°=================
 
 //====================================
-//¸ù¾İCID²éÑ¯½ÌÁ·ĞÅÏ¢
+//æ ¹æ®CIDæŸ¥è¯¢æ•™ç»ƒä¿¡æ¯
 void coach_inquire_by_cid(Coach* coach_head,Record *head){
 	if(empty_coach(coach_head))return ;
 	
 	int cid=2000; 
-	printf("ÇëÊäÈëÄãÒª²éÕÒµÄ½ÌÁ·µÄid:");
+	printf("è¯·è¾“å…¥ä½ è¦æŸ¥æ‰¾çš„æ•™ç»ƒçš„id:");
 	safe_input_int(&cid,2001,get_cid(coach_head)-1);
 	
 	Coach* p = coach_head;
@@ -195,16 +195,16 @@ void coach_inquire_by_cid(Coach* coach_head,Record *head){
 	while(p->next){
 		if(p->next->coach_id==cid){
 			is_found = 1;
-			printf("ÕıÔÚ²éÑ¯ÖĞ...\n");
+			printf("æ­£åœ¨æŸ¥è¯¢ä¸­...\n");
 			sleep(SLEEP_SEC);
-			printf("ÕÒµ½CID:¡¾%d¡¿ ĞÕÃûÎª%s µÄ¼İĞ£½ÌÁ·\n",cid,p->next->coach_name);
-			printf("ÃûÏÂÑ§Ô±ĞÅÏ¢£º\n");
+			printf("æ‰¾åˆ°CID:ã€%dã€‘ å§“åä¸º%s çš„é©¾æ ¡æ•™ç»ƒ\n",cid,p->next->coach_name);
+			printf("åä¸‹å­¦å‘˜ä¿¡æ¯ï¼š\n");
 			Record *stu_p = head->next;
 			int cnt = 0 ; 
 			while(stu_p){
 				if(stu_p->coach_id==cid){
 					cnt++;
-					printf("%d: UID:%d ĞÕÃû£º%s\n",cnt,stu_p->user_id,stu_p->name);	
+					printf("%d: UID:%d å§“åï¼š%s\n",cnt,stu_p->user_id,stu_p->name);	
 				}
 				if(cnt==p->next->student_count)break;
 				
@@ -214,26 +214,26 @@ void coach_inquire_by_cid(Coach* coach_head,Record *head){
 		p=p->next;
 	} 
 	
-	if(is_found==0)printf("Ã»ÓĞ²éµ½Õâ¸ö½ÌÁ·\n");
+	if(is_found==0)printf("æ²¡æœ‰æŸ¥åˆ°è¿™ä¸ªæ•™ç»ƒ\n");
 	return ; 
 }
 //====================================
 
 //====================================
-//²éÑ¯ËùÓĞ½ÌÁ·ĞÅÏ¢ 
+//æŸ¥è¯¢æ‰€æœ‰æ•™ç»ƒä¿¡æ¯ 
 void show_all_coach(Coach *coach_head,Record *head){
 	if(empty_coach(coach_head))return ;
 	Coach* p = coach_head->next;
-	printf("ÒÔÏÂÊÇËùÓĞ½ÌÁ·µÄĞÅÏ¢\n\n");
+	printf("ä»¥ä¸‹æ˜¯æ‰€æœ‰æ•™ç»ƒçš„ä¿¡æ¯\n\n");
 	while(p){
-		printf("|CID:¡¾%d¡¿ ĞÕÃûÎª%s µÄ¼İĞ£½ÌÁ·|\n",p->coach_id,p->coach_name);
-		printf("ÃûÏÂÑ§Ô±ĞÅÏ¢£º\n");
+		printf("|CID:ã€%dã€‘ å§“åä¸º%s çš„é©¾æ ¡æ•™ç»ƒ|\n",p->coach_id,p->coach_name);
+		printf("åä¸‹å­¦å‘˜ä¿¡æ¯ï¼š\n");
 		Record *stu_p = head->next;
 		int cnt = 0 ; 
 		while(stu_p){
 				if(stu_p->coach_id==p->coach_id){
 					cnt++;
-					printf("%d: UID:%d ĞÕÃû£º%s\n",cnt,stu_p->user_id,stu_p->name);	
+					printf("%d: UID:%d å§“åï¼š%s\n",cnt,stu_p->user_id,stu_p->name);	
 				}
 				if(cnt==p->next->student_count)break;
 				
@@ -250,15 +250,15 @@ void show_all_coach(Coach *coach_head,Record *head){
 //====================================================
 
 
-//=========coach_ĞŞ¸Äº¯Êı=================
+//=========coach_ä¿®æ”¹å‡½æ•°=================
 
 //=======================================
-//ĞŞ¸Ä¹¦ÄÜ 
+//ä¿®æ”¹åŠŸèƒ½ 
 void coach_modify(Coach *coach_head){
 	if(empty_coach(coach_head))return ;
 	
 	int cid=2000; 
-	printf("ÇëÊäÈëÄãÒªĞŞ¸ÄĞÅÏ¢µÄ½ÌÁ·µÄid:");
+	printf("è¯·è¾“å…¥ä½ è¦ä¿®æ”¹ä¿¡æ¯çš„æ•™ç»ƒçš„id:");
 	safe_input_int(&cid,2001,get_cid(coach_head)-1);
 	
 	Coach *p = coach_head->next;
@@ -267,29 +267,29 @@ void coach_modify(Coach *coach_head){
 	while(p){
 		if(p->coach_id==cid){
 			is_found = 1;
-			printf("µ±Ç°´Ë½ÌÁ·µÄĞÅÏ¢£º\n");
-			printf("|CID:¡¾%d¡¿ ĞÕÃûÎª%s µÄ¼İĞ£½ÌÁ·|\n",p->coach_id,p->coach_name);
-			printf("´Ë¹¦ÄÜ»¹ÓĞ´ıÌí¼Ó\n");
-			//Ñ§Ô±ĞÅÏ¢´ıÕ¹Ê¾ 
-			//»¹Ã»ÓĞÊ²Ã´ºÃ¸ü¸ÄµÄ 
+			printf("å½“å‰æ­¤æ•™ç»ƒçš„ä¿¡æ¯ï¼š\n");
+			printf("|CID:ã€%dã€‘ å§“åä¸º%s çš„é©¾æ ¡æ•™ç»ƒ|\n",p->coach_id,p->coach_name);
+			printf("æ­¤åŠŸèƒ½è¿˜æœ‰å¾…æ·»åŠ \n");
+			//å­¦å‘˜ä¿¡æ¯å¾…å±•ç¤º 
+			//è¿˜æ²¡æœ‰ä»€ä¹ˆå¥½æ›´æ”¹çš„ 
 			break;
 		}
 		p=p->next;
 	} 
-	if(is_found==0)printf("²éÎŞ´Ë½ÌÁ·\n");
+	if(is_found==0)printf("æŸ¥æ— æ­¤æ•™ç»ƒ\n");
 }
 //======================================
 
-//=============coach_fileº¯Êı(¶ş½øÖÆ¶ÁÈ¡)===================
+//=============coach_fileå‡½æ•°(äºŒè¿›åˆ¶è¯»å–)===================
 
 //=============================================
-//¶ş½øÖÆĞÎÊ½±£´æµ½ÎÄ¼ş 
+//äºŒè¿›åˆ¶å½¢å¼ä¿å­˜åˆ°æ–‡ä»¶ 
 void coach_save_to_file (Coach *coach_head){
 	if(empty_coach(coach_head))return ;
 	
 	FILE *fp = fopen("coach.dat","wb");
 	if(fp==NULL){
-		printf("ÎÄ¼şÎ´´ò¿ª£¬²»ÄÜ½øĞĞ±£´æ\n");
+		printf("æ–‡ä»¶æœªæ‰“å¼€ï¼Œä¸èƒ½è¿›è¡Œä¿å­˜\n");
 		return ;
 	}
 	
@@ -298,38 +298,38 @@ void coach_save_to_file (Coach *coach_head){
 	fwrite(coach_head,sizeof(Coach),1,fp);
 	
 	fclose(fp);
-	printf("ÒÑ½«%dÌõ½ÌÁ·ĞÅÏ¢±£´æÖÁÓ²ÅÌ\n",cnt_coach);
+	printf("å·²å°†%dæ¡æ•™ç»ƒä¿¡æ¯ä¿å­˜è‡³ç¡¬ç›˜\n",cnt_coach);
 	
 	return;
 }
 //=============================================
 
 //=============================================
-//¶ş½øÖÆĞÎÊ½¶ÁÈ¡ÎÄ¼ş
+//äºŒè¿›åˆ¶å½¢å¼è¯»å–æ–‡ä»¶
 Coach* coach_load_from_file(){
 	FILE *fp = fopen("coach.dat","rb");
 	if(fp==NULL){
-		printf("ÎÄ¼şÎ´´ò¿ª£¬²»ÄÜ½øĞĞ¶ÁÈ¡\n");
+		printf("æ–‡ä»¶æœªæ‰“å¼€ï¼Œä¸èƒ½è¿›è¡Œè¯»å–\n");
 		return NULL;
 	}
 	
 	int cnt_coach = 0;
 	if(fread(&cnt_coach,sizeof(int),1,fp)!=1){
-		printf("¶ÁÈ¡½ÌÁ·ÊıÁ¿Ê§°Ü\n");
+		printf("è¯»å–æ•™ç»ƒæ•°é‡å¤±è´¥\n");
 		fclose(fp);
 		return NULL;
 	}
 	
 	Coach *coach_head = create_coach_linkList();
 	if(coach_head==NULL){
-		printf("´´½¨Á´±íÍ·½ÚµãÊ§°Ü\n");
+		printf("åˆ›å»ºé“¾è¡¨å¤´èŠ‚ç‚¹å¤±è´¥\n");
 		fclose(fp);
 		return NULL;
 	}
-	//ÕâÑù×ö²»¶Ô£¬Ã»ÓĞ³õÊ¼»¯¸ö½ÚµãµÄnextÖ¸Õë£¬µ¼ÖÂÆäËû¹¦ÄÜ¶¼»á»µµô 
+	//è¿™æ ·åšä¸å¯¹ï¼Œæ²¡æœ‰åˆå§‹åŒ–ä¸ªèŠ‚ç‚¹çš„nextæŒ‡é’ˆï¼Œå¯¼è‡´å…¶ä»–åŠŸèƒ½éƒ½ä¼šåæ‰ 
 //	Coach *coach_body = (Coach*)malloc(cnt_coach*sizeof(Coach));
 //	if(coach_body==NULL){
-//		printf("ÄÚ´æ·ÖÅäÊ§°Ü\n");
+//		printf("å†…å­˜åˆ†é…å¤±è´¥\n");
 //		return NULL;
 //	}
 //	
@@ -339,13 +339,13 @@ Coach* coach_load_from_file(){
 //	
 //	fclose(fp);
 //	
-//	printf("³É¹¦´ÓÎÄ¼şÖĞ¶ÁÈ¡%d¸ö½ÌÁ·µÄĞÅÏ¢\n",cnt_coach);
+//	printf("æˆåŠŸä»æ–‡ä»¶ä¸­è¯»å–%dä¸ªæ•™ç»ƒçš„ä¿¡æ¯\n",cnt_coach);
 
 	Coach *coach_tail =  coach_head;
 	for(int i=0;i<cnt_coach;i++){
 		Coach temp;
 		if(fread(&temp,sizeof(Coach),1,fp)!=1){
-			printf("¶ÁÈ¡µÚ%d¸ö½ÌÁ·Êı¾İÊ§°Ü\n",i+1);
+			printf("è¯»å–ç¬¬%dä¸ªæ•™ç»ƒæ•°æ®å¤±è´¥\n",i+1);
 			free_coach_linkList(coach_head);
 			fclose(fp);
 			return NULL;
@@ -353,7 +353,7 @@ Coach* coach_load_from_file(){
 		
 		Coach *new_node = (Coach*)malloc(sizeof(Coach));
 		if(new_node==NULL){
-			printf("ÄÚ´æ·ÖÅäÊ§°Ü\n");
+			printf("å†…å­˜åˆ†é…å¤±è´¥\n");
 			free_coach_linkList(coach_head);
 			fclose(fp); 
 			return NULL;
@@ -366,7 +366,7 @@ Coach* coach_load_from_file(){
 		coach_tail = new_node;
 	}
 	fclose(fp);
-	printf("³É¹¦´ÓÎÄ¼şÖĞ¶ÁÈ¡%d¸ö½ÌÁ·µÄĞÅÏ¢\n",cnt_coach);
+	printf("æˆåŠŸä»æ–‡ä»¶ä¸­è¯»å–%dä¸ªæ•™ç»ƒçš„ä¿¡æ¯\n",cnt_coach);
 	return coach_head;
 	
 } 
@@ -375,19 +375,19 @@ void assign_coach_to_student(Record *stu_head,Coach *coach_head){
 	if(empty(stu_head)||empty_coach(coach_head))  return ;
 	 
 	int stu_id,coach_id;
-	printf("ÇëÊäÈëÄãÒª·ÖÅä½ÌÁ·µÄÑ§Ô±id:");
+	printf("è¯·è¾“å…¥ä½ è¦åˆ†é…æ•™ç»ƒçš„å­¦å‘˜id:");
 	safe_input_int(&stu_id,10001,get_uid(stu_head)-1);
 	
 	Coach *p = coach_head->next;
 	Record *stu_p=stu_head->next;
-	printf("ÇëÊäÈë½ÌÁ·id:");
+	printf("è¯·è¾“å…¥æ•™ç»ƒid:");
 	safe_input_int(&coach_id,2001,get_cid(coach_head)-1);
 	int is_found = 0;
 	while(p){
 		if(p->coach_id==coach_id){
 			if(p->student_count>=MAX_STU_NUM){
-				printf("Ã¿¸ö½ÌÁ·×î¶àÖ»ÄÜ´ø%d¸öÑ§Ô±£¬Õâ¸ö½ÌÁ·²»ÄÜÔÙÓĞÑ§Ô±ÁË\n",MAX_STU_NUM);
-				printf("ÇëÖØĞÂ½øĞĞ²Ù×÷\n");
+				printf("æ¯ä¸ªæ•™ç»ƒæœ€å¤šåªèƒ½å¸¦%dä¸ªå­¦å‘˜ï¼Œè¿™ä¸ªæ•™ç»ƒä¸èƒ½å†æœ‰å­¦å‘˜äº†\n",MAX_STU_NUM);
+				printf("è¯·é‡æ–°è¿›è¡Œæ“ä½œ\n");
 				return;
 			}else{
 				is_found=1;
@@ -395,7 +395,7 @@ void assign_coach_to_student(Record *stu_head,Coach *coach_head){
 				stu_p->coach_id = coach_id;
 				p->student_count++;
 				p->student[p->student_count-1]=stu_id;
-				printf("·ÖÅä³É¹¦\n");
+				printf("åˆ†é…æˆåŠŸ\n");
 				break;
 			}
 			
@@ -403,6 +403,6 @@ void assign_coach_to_student(Record *stu_head,Coach *coach_head){
 		p=p->next;
 	}
 	
-	if(is_found==0)printf("²éÎŞ´Ë½ÌÁ·\n");
+	if(is_found==0)printf("æŸ¥æ— æ­¤æ•™ç»ƒ\n");
 	return;
 }

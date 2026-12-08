@@ -1,14 +1,14 @@
 #include "record.h"
 //====================================================================================
-//=====================Êı¾İ·ÖÎö¹¦ÄÜº¯Êı======================== 
+//=====================æ•°æ®åˆ†æåŠŸèƒ½å‡½æ•°======================== 
 
 //=========================================================
-//µÃ³öÆ½¾ù·Ö£¬·ÖÊı×î¸ß£¬×îµÍÒÔ¼°²»ºÏ¸ñµÄÈË 
+//å¾—å‡ºå¹³å‡åˆ†ï¼Œåˆ†æ•°æœ€é«˜ï¼Œæœ€ä½ä»¥åŠä¸åˆæ ¼çš„äºº 
 void statistic_analysis(Record *head){
 	if(empty(head))return ;
 	
-	printf("ÇëÊäÈëÄãÒª²éÑ¯·ÖÊı¶ÎµÄ¿ÆÄ¿£º\n");
-	printf("¿ÆÄ¿Ò»£¨1£© ¿ÆÄ¿¶ş£¨2£© ¿ÆÄ¿Èı£¨3£© ¿ÆÄ¿ËÄ£¨4£©£º");
+	printf("è¯·è¾“å…¥ä½ è¦æŸ¥è¯¢åˆ†æ•°æ®µçš„ç§‘ç›®ï¼š\n");
+	printf("ç§‘ç›®ä¸€ï¼ˆ1ï¼‰ ç§‘ç›®äºŒï¼ˆ2ï¼‰ ç§‘ç›®ä¸‰ï¼ˆ3ï¼‰ ç§‘ç›®å››ï¼ˆ4ï¼‰ï¼š");
 	int subject_choice = 0;
 	safe_input_int(&subject_choice,1,4);
 	subject_choice--; 
@@ -36,36 +36,36 @@ void statistic_analysis(Record *head){
 	
 	average = sum/cnt;
 	
-	printf("Í³¼Æ²¢·ÖÎöÊı¾İ½á¹ûÈçÏÂ£º\n");
+	printf("ç»Ÿè®¡å¹¶åˆ†ææ•°æ®ç»“æœå¦‚ä¸‹ï¼š\n");
 	
-	printf("Æ½¾ù·Ö£º%lf\n",average);
+	printf("å¹³å‡åˆ†ï¼š%lf\n",average);
 	
-	printf("×î¸ß·ÖÎª£º%d  ",max);
-	printf("×î¸ß·Ö»ñµÃÕßÈçÏÂ£º\n");
+	printf("æœ€é«˜åˆ†ä¸ºï¼š%d  ",max);
+	printf("æœ€é«˜åˆ†è·å¾—è€…å¦‚ä¸‹ï¼š\n");
 	for(p=head->next;p;p=p->next){
-		if(p->scores[subject_choice] == max)printf("|¡¾UID:%d¡¿  %s\t",p->user_id,p->name);
+		if(p->scores[subject_choice] == max)printf("|ã€UID:%dã€‘  %s\t",p->user_id,p->name);
 	}
 	printf("\n"); 
 	
-	printf("×îµÍ·ÖÎª£º%d  ",min);
-	printf("×îµÍ·Ö»ñµÃÕßÈçÏÂ£º\n");
+	printf("æœ€ä½åˆ†ä¸ºï¼š%d  ",min);
+	printf("æœ€ä½åˆ†è·å¾—è€…å¦‚ä¸‹ï¼š\n");
 	for(p=head->next;p;p=p->next){
-		if(p->scores[subject_choice]==min)printf("|¡¾UID:%d¡¿  %s\t",p->user_id,p->name);
+		if(p->scores[subject_choice]==min)printf("|ã€UID:%dã€‘  %s\t",p->user_id,p->name);
 	}
 	printf("\n");
 	
-	printf("²»¼°¸ñµÄÓĞ%dÈË£º\n",number_failure);
-	printf("ÈçÏÂÊÇ²»¼°¸ñµÄÈË£º\n");
+	printf("ä¸åŠæ ¼çš„æœ‰%däººï¼š\n",number_failure);
+	printf("å¦‚ä¸‹æ˜¯ä¸åŠæ ¼çš„äººï¼š\n");
 	for(p=head;p->next;p=p->next){
-		if(p->scores[subject_choice] < FAIL_SCORE)printf("|¡¾UID:%d¡¿  ĞÕÃû£º%s\t\t·ÖÊı£º%d\n",p->user_id,p->name,p->scores[subject_choice]);
+		if(p->scores[subject_choice] < FAIL_SCORE)printf("|ã€UID:%dã€‘  å§“åï¼š%s\t\tåˆ†æ•°ï¼š%d\n",p->user_id,p->name,p->scores[subject_choice]);
 	}
 }
 
 //=========================================================
-//Êı¾İÅÅĞò£¬¸ù¾İ³ÌĞò Ã°ÅİÅÅĞò
+//æ•°æ®æ’åºï¼Œæ ¹æ®ç¨‹åº å†’æ³¡æ’åº
 void swap_node_info(Record *pre,Record *a,Record *b){
 	if(pre==NULL||a==NULL||b==NULL){
-		printf("´«ÈëÎŞĞ§½Úµã£¬ÎŞ·¨½»»»");
+		printf("ä¼ å…¥æ— æ•ˆèŠ‚ç‚¹ï¼Œæ— æ³•äº¤æ¢");
 		return;
 	}
 	pre->next = b;
@@ -77,8 +77,8 @@ void swap_node_info(Record *pre,Record *a,Record *b){
 void bubble_sort_score(Record *head){
 	if(empty(head))return ;
 	
-	printf("ÇëÊäÈëÄãÒª²éÑ¯·ÖÊı¶ÎµÄ¿ÆÄ¿£º\n");
-	printf("¿ÆÄ¿Ò»£¨1£© ¿ÆÄ¿¶ş£¨2£© ¿ÆÄ¿Èı£¨3£© ¿ÆÄ¿ËÄ£¨4£©£º");
+	printf("è¯·è¾“å…¥ä½ è¦æŸ¥è¯¢åˆ†æ•°æ®µçš„ç§‘ç›®ï¼š\n");
+	printf("ç§‘ç›®ä¸€ï¼ˆ1ï¼‰ ç§‘ç›®äºŒï¼ˆ2ï¼‰ ç§‘ç›®ä¸‰ï¼ˆ3ï¼‰ ç§‘ç›®å››ï¼ˆ4ï¼‰ï¼š");
 	int subject_choice = 0;
 	safe_input_int(&subject_choice,1,4);
 	subject_choice--; 
@@ -95,6 +95,6 @@ void bubble_sort_score(Record *head){
 		if(swapped == 0)break;
 	}
 	
-	printf("Ñ§Ô±ĞÅÏ¢ÒÑ°´³É¼¨£¨ÓÉ¸ßµ½µÍ£©ÅÅºÃĞò\n");
+	printf("å­¦å‘˜ä¿¡æ¯å·²æŒ‰æˆç»©ï¼ˆç”±é«˜åˆ°ä½ï¼‰æ’å¥½åº\n");
 } 
 

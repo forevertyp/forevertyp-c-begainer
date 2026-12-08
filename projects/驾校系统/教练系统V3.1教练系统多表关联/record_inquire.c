@@ -1,29 +1,29 @@
 #include "record.h" 
 //====================================================================================
-//=====================²éÑ¯¹¦ÄÜº¯Êı========================
+//=====================æŸ¥è¯¢åŠŸèƒ½å‡½æ•°========================
 
 //=========================================================
-// ÏÔÊ¾Ò»¸öÑ§Ô±ËùÓĞ¿ÆÄ¿ÏêÇé
+// æ˜¾ç¤ºä¸€ä¸ªå­¦å‘˜æ‰€æœ‰ç§‘ç›®è¯¦æƒ…
 void show_student_progress(Record *student){
 	if(student == NULL){
-		printf("Ñ§Ô±²»´æÔÚ\n");
+		printf("å­¦å‘˜ä¸å­˜åœ¨\n");
 		return;
 	}
 	
-	printf("\n¡¾UID:%d¡¿%sµÄ¿ÆÄ¿½ø¶È×ÜÀÀ£º\n",student->user_id,student->name);
+	printf("\nã€UID:%dã€‘%sçš„ç§‘ç›®è¿›åº¦æ€»è§ˆï¼š\n",student->user_id,student->name);
 	
 	printf("===================================\n");
 	int passed_count = 0;
 	for(int j = 0;j<SUBJECT_COUNT;j++){
-		printf(" %s: ·ÖÊı£º%d  ,×´Ì¬£º%s\n",subject_names[j],student->scores[j],status_names[student->statuses[j]]);
+		printf(" %s: åˆ†æ•°ï¼š%d  ,çŠ¶æ€ï¼š%s\n",subject_names[j],student->scores[j],status_names[student->statuses[j]]);
 		if(student->statuses[j]==3)passed_count++; 
 	}
 	printf("===================================\n");
 	
-	printf("½ø¶È£º%d/%d ¿ÆÄ¿ÒÑ¾­Í¨¹ı\n",passed_count,SUBJECT_COUNT);
+	printf("è¿›åº¦ï¼š%d/%d ç§‘ç›®å·²ç»é€šè¿‡\n",passed_count,SUBJECT_COUNT);
 	
 	if(passed_count==SUBJECT_COUNT){
-		printf("¹§Ï²£¬¸ÃÑ§Ô±ÒÑ¾­Í¨¹ıËùÓĞÏîÄ¿!\n"); 
+		printf("æ­å–œï¼Œè¯¥å­¦å‘˜å·²ç»é€šè¿‡æ‰€æœ‰é¡¹ç›®!\n"); 
 	}
 	printf("\n");
 	return ;
@@ -31,7 +31,7 @@ void show_student_progress(Record *student){
 //=========================================================
 
 //=========================================================
-// ÏÔÊ¾ËùÓĞÑ§Ô±µÄËùÓĞ¿ÆÄ¿ÏêÇé
+// æ˜¾ç¤ºæ‰€æœ‰å­¦å‘˜çš„æ‰€æœ‰ç§‘ç›®è¯¦æƒ…
 void show_all_progress(Record *head){
 	while(empty(head))return ;
 	
@@ -47,17 +47,17 @@ void show_all_progress(Record *head){
 
 
 //=========================================================
-//°´uid²éÑ¯Ñ§Ô±ĞÅÏ¢ 
+//æŒ‰uidæŸ¥è¯¢å­¦å‘˜ä¿¡æ¯ 
 void inquire_by_uid(Record *head){
 	if(empty(head))return;
 	
 	int uid = 0;
-	printf("ÇëÊäÈëÒª²éÑ¯µÄÑ§Ô±µÄid:");
+	printf("è¯·è¾“å…¥è¦æŸ¥è¯¢çš„å­¦å‘˜çš„id:");
 	safe_input_int(&uid,UID_START,get_uid(head)-1);
 	
 	Record *p = head; 
 	int is_found = 0;
-	printf("ÕıÔÚ²éÑ¯ÖĞ...\n");
+	printf("æ­£åœ¨æŸ¥è¯¢ä¸­...\n");
 	sleep(SLEEP_SEC);
 	while(p->next){
 		if(uid==p->next->user_id){			
@@ -68,32 +68,32 @@ void inquire_by_uid(Record *head){
 		p=p->next;
 	}
 	
-	if(is_found == 0)printf("²éÎŞ´ËÈË£¬Çë¼ì²éÊäÈë\n");
+	if(is_found == 0)printf("æŸ¥æ— æ­¤äººï¼Œè¯·æ£€æŸ¥è¾“å…¥\n");
 	
 	return ;
 }
 
 
 //=========================================================
-//²éÑ¯¿ÆÄ¿Ä³¸ö·ÖÊı¶ÎµÄÑ§Ô±ĞÅÏ¢
+//æŸ¥è¯¢ç§‘ç›®æŸä¸ªåˆ†æ•°æ®µçš„å­¦å‘˜ä¿¡æ¯
 
 void input_score_range(int *min,int *max){
-	printf("ÇëÊäÈëÄãÒª²éÑ¯µÄ·ÖÊı¶Î£º");
+	printf("è¯·è¾“å…¥ä½ è¦æŸ¥è¯¢çš„åˆ†æ•°æ®µï¼š");
 	*min=0;
 	*max=0;
 	while(1){
 		if(scanf("%d %d",min,max)!=2){
-			printf("ÀàĞÍ´íÎó£¬ÇëÊäÈëÁ½¸öÕûÊı\n");
+			printf("ç±»å‹é”™è¯¯ï¼Œè¯·è¾“å…¥ä¸¤ä¸ªæ•´æ•°\n");
 			while(getchar()!='\n');
 			continue;
 		}
 		while(getchar()!='\n');
 		if(*max<*min){
-			printf("ÊäÈë´íÎó,%d±È%dÈ´ÔÚºóÃæ\n",*max,*min);
+			printf("è¾“å…¥é”™è¯¯,%dæ¯”%då´åœ¨åé¢\n",*max,*min);
 			continue; 
 		}
 		else if(*max>100||*min<0||*max<0||*min>100){
-			printf("ÇëÊäÈëÕıÈ·µÄ·¶Î§\n");
+			printf("è¯·è¾“å…¥æ­£ç¡®çš„èŒƒå›´\n");
 			continue;
 		}
 		break;
@@ -104,8 +104,8 @@ void input_score_range(int *min,int *max){
 void inquire_range(Record *head){
 	if(empty(head))return;
 	
-	printf("ÇëÊäÈëÄãÒª²éÑ¯·ÖÊı¶ÎµÄ¿ÆÄ¿£º\n");
-	printf("¿ÆÄ¿Ò»£¨1£© ¿ÆÄ¿¶ş£¨2£© ¿ÆÄ¿Èı£¨3£© ¿ÆÄ¿ËÄ£¨4£©£º");
+	printf("è¯·è¾“å…¥ä½ è¦æŸ¥è¯¢åˆ†æ•°æ®µçš„ç§‘ç›®ï¼š\n");
+	printf("ç§‘ç›®ä¸€ï¼ˆ1ï¼‰ ç§‘ç›®äºŒï¼ˆ2ï¼‰ ç§‘ç›®ä¸‰ï¼ˆ3ï¼‰ ç§‘ç›®å››ï¼ˆ4ï¼‰ï¼š");
 	int subject_choice = 0;
 	safe_input_int(&subject_choice,1,4);
 	subject_choice--; 
@@ -116,17 +116,17 @@ void inquire_range(Record *head){
 	
 	Record *p = head; 
 	int is_found = 0;
-	printf("ÕıÔÚ²éÑ¯ÖĞ...\n");
+	printf("æ­£åœ¨æŸ¥è¯¢ä¸­...\n");
 	sleep(SLEEP_SEC);
 	while(p->next){
 		if(p->next->scores[subject_choice] >= min && p->next->scores[subject_choice] <=max){			
-			printf("ÕÒµ½¡¾UID:%d¡¿ĞÕÃû£º[%s]  ·ÖÊı£º%d Ê±¼ä£º%s",p->next->user_id,p->next->name,p->next->scores[subject_choice],ctime(&(p->next->time)));
+			printf("æ‰¾åˆ°ã€UID:%dã€‘å§“åï¼š[%s]  åˆ†æ•°ï¼š%d æ—¶é—´ï¼š%s",p->next->user_id,p->next->name,p->next->scores[subject_choice],ctime(&(p->next->time)));
 			is_found = 1;
 		}
 		p=p->next;
 	}
 	
-	if(is_found == 0)printf("ÎŞÑ§Ô±ÔÚ´Ë·ÖÊı¶Î\n");
+	if(is_found == 0)printf("æ— å­¦å‘˜åœ¨æ­¤åˆ†æ•°æ®µ\n");
 	
 	return ;
 }

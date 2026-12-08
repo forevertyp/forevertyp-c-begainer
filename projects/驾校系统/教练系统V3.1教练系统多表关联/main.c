@@ -6,43 +6,43 @@ int main(int argc, char *argv[]) {
 	Record *head = create_linkList();
     
     if(head == NULL) {
-        printf("³õÊ¼»¯Ê§°Ü£¬³ÌÐòÍË³ö£¡\n");
+        printf("åˆå§‹åŒ–å¤±è´¥ï¼Œç¨‹åºé€€å‡ºï¼\n");
         return -1;
     }
     
-    // ³¢ÊÔ´ÓÎÄ¼þ¼ÓÔØÊý¾Ý
-    printf("ÕýÔÚ´ÓÎÄ¼þÖÐ¼ÓÔØÊý¾Ý...\n");
+    // å°è¯•ä»Žæ–‡ä»¶åŠ è½½æ•°æ®
+    printf("æ­£åœ¨ä»Žæ–‡ä»¶ä¸­åŠ è½½æ•°æ®...\n");
     sleep(SLEEP_SEC);
     
     Record *load_head = load_from_file();
     if(load_head != NULL) {
-        // ÊÍ·Å³õÊ¼´´½¨µÄ¿ÕÁ´±í
+        // é‡Šæ”¾åˆå§‹åˆ›å»ºçš„ç©ºé“¾è¡¨
         free_linkList(head);
         head = load_head;
-        printf("Êý¾Ý¼ÓÔØ³É¹¦£¡\n");
-        printf("µ±Ç°Ñ§Ô±¼ÇÂ¼ÈçÏÂ£º\n");
+        printf("æ•°æ®åŠ è½½æˆåŠŸï¼\n");
+        printf("å½“å‰å­¦å‘˜è®°å½•å¦‚ä¸‹ï¼š\n");
        show_all_progress(head);
     } else {
-        printf("Î´ÕÒµ½Êý¾ÝÎÄ¼þ£¬´´½¨ÐÂµÄ¼ÇÂ¼¡£\n");
+        printf("æœªæ‰¾åˆ°æ•°æ®æ–‡ä»¶ï¼Œåˆ›å»ºæ–°çš„è®°å½•ã€‚\n");
     }
     
     printf("\n===================================\n");
-    printf("»¶Ó­Ê¹ÓÃ¼ÝÐ£Ñ§Ô±¹ÜÀíÏµÍ³\n");
+    printf("æ¬¢è¿Žä½¿ç”¨é©¾æ ¡å­¦å‘˜ç®¡ç†ç³»ç»Ÿ\n");
     printf("===================================\n");
     
-    // ½øÈëÖ÷²Ëµ¥
+    // è¿›å…¥ä¸»èœå•
     head = menu(head);
     
-    // ÍË³öÇ°±£´æÊý¾Ý
-    printf("ÕýÔÚ½«µ±Ç°Êý¾Ý±£´æÖÁÎÄ¼þ...\n");
+    // é€€å‡ºå‰ä¿å­˜æ•°æ®
+    printf("æ­£åœ¨å°†å½“å‰æ•°æ®ä¿å­˜è‡³æ–‡ä»¶...\n");
     save_to_file(head);
-    printf("Êý¾Ý±£´æÍê³É£¡\n");
+    printf("æ•°æ®ä¿å­˜å®Œæˆï¼\n");
     
-    // ÊÍ·ÅÄÚ´æ
+    // é‡Šæ”¾å†…å­˜
     free_linkList(head);
     
     printf("\n===================================\n");
-    printf("¸ÐÐ»ÄúµÄÊ¹ÓÃ£¬ÔÙ¼û£¡\n");
+    printf("æ„Ÿè°¢æ‚¨çš„ä½¿ç”¨ï¼Œå†è§ï¼\n");
     printf("===================================\n");
 
 	return 0;
@@ -52,7 +52,7 @@ int main(int argc, char *argv[]) {
 Record * create_linkList(){
 	struct Record * head = (struct Record*)malloc(sizeof(struct Record));
 	if(head==NULL){
-		printf("Í·½Úµã´´½¨Ê§°Ü\n"); 
+		printf("å¤´èŠ‚ç‚¹åˆ›å»ºå¤±è´¥\n"); 
 		 return NULL;
 	}
 	head->next = NULL;

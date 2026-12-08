@@ -1,50 +1,50 @@
 #include "record.h" 
 //====================================================================================
-//=====================ĞŞ¸Ä¹¦ÄÜº¯Êı========================
+//=====================ä¿®æ”¹åŠŸèƒ½å‡½æ•°========================
 void update_node(Record* found_student);
 void process_node(Record *p);
 
 //=========================================================
-//¸üĞÂÑ§Ô±¿ÆÄ¿³É¼¨ºÍ×´Ì¬
-//ÊäÈë£ºuid
-//Êä³ö£ºuidÏà¹ØÑ§Ô±µÄĞÅÏ¢£¬Ã»ÓĞµÄ½á¹û 
+//æ›´æ–°å­¦å‘˜ç§‘ç›®æˆç»©å’ŒçŠ¶æ€
+//è¾“å…¥ï¼šuid
+//è¾“å‡ºï¼šuidç›¸å…³å­¦å‘˜çš„ä¿¡æ¯ï¼Œæ²¡æœ‰çš„ç»“æœ 
 void update_subject_score(Record *head){
 	if(empty(head))return;
 	
 	int uid;
-	printf("ÇëÊäÈëÒªĞŞ¸ÄµÄÑ§Ô±µÄid:");
+	printf("è¯·è¾“å…¥è¦ä¿®æ”¹çš„å­¦å‘˜çš„id:");
 	safe_input_int(&uid,UID_START,get_uid(head)-1);
 	
 	Record *p = head;
-	int is_found = 0;//ÓÃÓÚÅĞ¶ÏÊÇ·ñ²éµ½ÈË 
+	int is_found = 0;//ç”¨äºåˆ¤æ–­æ˜¯å¦æŸ¥åˆ°äºº 
 	
-	printf("ÕıÔÚ²éÑ¯ÖĞ...\n");
+	printf("æ­£åœ¨æŸ¥è¯¢ä¸­...\n");
 	sleep(SLEEP_SEC);
 	
 	while(p->next){
 		if(uid==p->next->user_id){
-			//ÏÔÊ¾µ¥Ç°×´Ì¬		
+			//æ˜¾ç¤ºå•å‰çŠ¶æ€		
 			show_student_progress(p->next);
-			//¸üĞÂ×´Ì¬ 
+			//æ›´æ–°çŠ¶æ€ 
 			update_node(p->next); 
-			//¸üĞÂ±êÖ¾ 
+			//æ›´æ–°æ ‡å¿— 
 			is_found = 1;
 			break;
 		}
 		p=p->next;
 	}
 	
-	if(is_found == 0)printf("²éÎŞ´ËÈË£¬Çë¼ì²éÊäÈë\n");
+	if(is_found == 0)printf("æŸ¥æ— æ­¤äººï¼Œè¯·æ£€æŸ¥è¾“å…¥\n");
 } 
 //=========================================================
-//¿ÆÄ¿½ú¼¶´¦Àí-×Ô¶¯ÍÆ½øÑ§Ô±½ø¶È
-//ÊäÈë£ºuid
-//Êä³ö£º´¦ÀíºóµÄÑ§Ô±µÄĞÅÏ¢ 
+//ç§‘ç›®æ™‹çº§å¤„ç†-è‡ªåŠ¨æ¨è¿›å­¦å‘˜è¿›åº¦
+//è¾“å…¥ï¼šuid
+//è¾“å‡ºï¼šå¤„ç†åçš„å­¦å‘˜çš„ä¿¡æ¯ 
 void process_subject_progress(Record *head){
 	if(empty(head))return ;
 	
 	int uid = 0;
-	printf("ÇëÊäÈëÒª´¦ÀíµÄÑ§Ô±µÄid:");
+	printf("è¯·è¾“å…¥è¦å¤„ç†çš„å­¦å‘˜çš„id:");
 	safe_input_int(&uid,UID_START,get_uid(head)-1);
 	
 	Record *p = head->next; 
@@ -57,51 +57,51 @@ void process_subject_progress(Record *head){
 	}
 	p=p->next;
 	}		
-	if(!found)printf("Î´ÕÒµ½UIDÎª%dµÄÑ§Ô±\n",uid);
+	if(!found)printf("æœªæ‰¾åˆ°UIDä¸º%dçš„å­¦å‘˜\n",uid);
 	
 	return ;
 } 
 //=========================================================
 
 //=========================================================
-//ĞŞ¸Ä¹¦ÄÜµ¥¶ÀÄÃ³öÀ´ 
-//ÊäÈë£ºsubject_choice ĞÂµÄ·ÖÊı
-//Êä³ö£º¸ü°®ºóµÄÑ§Ô±µÄ×´Ì¬ 
+//ä¿®æ”¹åŠŸèƒ½å•ç‹¬æ‹¿å‡ºæ¥ 
+//è¾“å…¥ï¼šsubject_choice æ–°çš„åˆ†æ•°
+//è¾“å‡ºï¼šæ›´çˆ±åçš„å­¦å‘˜çš„çŠ¶æ€ 
 void update_node(Record *found_student){
 	
 	int subject_choice = 0;
-	printf("ÇëÑ¡ÔñÒªĞŞ¸ÄµÄ¿ÆÄ¿(1-4)£º\n");
-	printf("1.¿ÆÄ¿Ò» 2.¿ÆÄ¿¶ş 3.¿ÆÄ¿Èı 4.¿ÆÄ¿ËÄ:");
+	printf("è¯·é€‰æ‹©è¦ä¿®æ”¹çš„ç§‘ç›®(1-4)ï¼š\n");
+	printf("1.ç§‘ç›®ä¸€ 2.ç§‘ç›®äºŒ 3.ç§‘ç›®ä¸‰ 4.ç§‘ç›®å››:");
 	safe_input_int(&subject_choice,1,4);
 	 
 	subject_choice--;
 	
-	printf("ÇëÊäÈëĞÂµÄ·ÖÊı£¨0-100£©£º");
+	printf("è¯·è¾“å…¥æ–°çš„åˆ†æ•°ï¼ˆ0-100ï¼‰ï¼š");
 	safe_input_int(&found_student->scores[subject_choice],SCORE_MIN,SCORE_MAX); 
 	
 	int status_choice = 0;
-	printf("Ñ¡Ôñ×´Ì¬£¨1-5£©£º\n");
-	printf("1.Î´±¨Ãû 2.ÒÑ±¨Ãû 3.´ı¿¼ÊÔ 4.Í¨¹ı¿¼ÊÔ 5.ĞèÒª²¹¿¼: ");
+	printf("é€‰æ‹©çŠ¶æ€ï¼ˆ1-5ï¼‰ï¼š\n");
+	printf("1.æœªæŠ¥å 2.å·²æŠ¥å 3.å¾…è€ƒè¯• 4.é€šè¿‡è€ƒè¯• 5.éœ€è¦è¡¥è€ƒ: ");
 	safe_input_int(&status_choice,1,5);
 	status_choice--;
 	found_student->statuses[subject_choice] = (ExamStatus)status_choice;
 	found_student->time = time(NULL);
 	
-	printf("¸üĞÂ³É¹¦£¡\n");
-	printf("%sµÄ%sÒÑ¾­¸üĞÂ£º\n",found_student->name,subject_names[subject_choice]);
-	printf("·ÖÊı£º%d\n",found_student->scores[subject_choice]);
-	printf("×´Ì¬£º%s\n",status_names[found_student->statuses[subject_choice]]); 
+	printf("æ›´æ–°æˆåŠŸï¼\n");
+	printf("%sçš„%så·²ç»æ›´æ–°ï¼š\n",found_student->name,subject_names[subject_choice]);
+	printf("åˆ†æ•°ï¼š%d\n",found_student->scores[subject_choice]);
+	printf("çŠ¶æ€ï¼š%s\n",status_names[found_student->statuses[subject_choice]]); 
 }
 //=========================================================
 
 //=========================================================
-//½ú¼¶³öÀ´µ¥¶ÀÄÃ³öÀ´
-//ÊäÈë£ºÕÒµ½µÄÑ§Éú
-//Êä³ö£ºÑ§Ô±×´Ì¬×Ô¶¯ĞŞ¸ÄÊ±µÄ½»»¥ 
+//æ™‹çº§å‡ºæ¥å•ç‹¬æ‹¿å‡ºæ¥
+//è¾“å…¥ï¼šæ‰¾åˆ°çš„å­¦ç”Ÿ
+//è¾“å‡ºï¼šå­¦å‘˜çŠ¶æ€è‡ªåŠ¨ä¿®æ”¹æ—¶çš„äº¤äº’ 
 void process_node(Record *p){
-	printf("ÕıÔÚÎª%s(UID:%d)´¦Àí¿ÆÄ¿½ø¶È...\n",p->name,p->user_id);
+	printf("æ­£åœ¨ä¸º%s(UID:%d)å¤„ç†ç§‘ç›®è¿›åº¦...\n",p->name,p->user_id);
 			
-	//²éÕÒµÚÒ»¸öÎ´Íê³ÉµÄÏîÄ¿ 
+	//æŸ¥æ‰¾ç¬¬ä¸€ä¸ªæœªå®Œæˆçš„é¡¹ç›® 
 	int current_subject = -1;
 	for(int i = 0;i<SUBJECT_COUNT;i++){
 		if(p->statuses[i]!=STATUS_PASSED){
@@ -111,74 +111,74 @@ void process_node(Record *p){
 	}
 	
 	if(current_subject==-1){
-		printf("¸ÃÑ§Ô±ÒÑÍ¨¹ıËùÓĞ¿ÆÄ¿£¡\n");
+		printf("è¯¥å­¦å‘˜å·²é€šè¿‡æ‰€æœ‰ç§‘ç›®ï¼\n");
 		return ;
 	}
 	
-	printf("µ±Ç°Ó¦´¦Àí¿ÆÄ¿£º%s\n",subject_names[current_subject]);
-	printf("µ±Ç°×´Ì¬£º %s",status_names[p->statuses[current_subject]]);
+	printf("å½“å‰åº”å¤„ç†ç§‘ç›®ï¼š%s\n",subject_names[current_subject]);
+	printf("å½“å‰çŠ¶æ€ï¼š %s",status_names[p->statuses[current_subject]]);
 	
-	//¸ù¾İµ±Ç°×´Ì¬½øĞĞÏàÓ¦´¦ÀíÍ¨¹ıµÄ¿¼ÊÔ²»ÓÃÔÙ¿´ 
+	//æ ¹æ®å½“å‰çŠ¶æ€è¿›è¡Œç›¸åº”å¤„ç†é€šè¿‡çš„è€ƒè¯•ä¸ç”¨å†çœ‹ 
 	switch(p->statuses[current_subject]){
 		case STATUS_UNREGISTERED:
-			printf("¸Ã¿ÆÄ¿Î´±¨Ãû£¬ÊÇ·ñ±¨Ãû£¿£¨1-ÊÇ  0-·ñ£©£º");
+			printf("è¯¥ç§‘ç›®æœªæŠ¥åï¼Œæ˜¯å¦æŠ¥åï¼Ÿï¼ˆ1-æ˜¯  0-å¦ï¼‰ï¼š");
 			int choice = 0;
 			safe_input_int(&choice,0,1);
 			if(choice==1){
 				p->statuses[current_subject] = STATUS_REGISTERED;
-				printf("ÒÑ¾­Îª¸ÃÑ§Ô±±¨Ãû%s\n",subject_names[current_subject]);
+				printf("å·²ç»ä¸ºè¯¥å­¦å‘˜æŠ¥å%s\n",subject_names[current_subject]);
 			}
 			break;
 			
 		case STATUS_REGISTERED:
-			printf("¸Ã¿ÆÄ¿ÒÑ¾­±¨Ãû£¬ÊÇ·ñ°²ÅÅ¿¼ÊÔ£¿£¨1-ÊÇ  0-·ñ£©£º");
+			printf("è¯¥ç§‘ç›®å·²ç»æŠ¥åï¼Œæ˜¯å¦å®‰æ’è€ƒè¯•ï¼Ÿï¼ˆ1-æ˜¯  0-å¦ï¼‰ï¼š");
 			safe_input_int(&choice,0,1);
 			if(choice==1){
 				p->statuses[current_subject] = STATUS_WAITING_EXAM;
-				printf("ÒÔÎª¸ÃÑ§Ô±±¨¿¼%s,µÈ´ıÍ¨Öª¼´¿É\n",subject_names[current_subject]);
+				printf("ä»¥ä¸ºè¯¥å­¦å‘˜æŠ¥è€ƒ%s,ç­‰å¾…é€šçŸ¥å³å¯\n",subject_names[current_subject]);
 			}
 			break;
 		
 		case STATUS_WAITING_EXAM:
-			printf("¸Ã¿ÆÄ¿´ı¿¼ÊÔ£¬ÇëÊäÈë¿¼ÊÔ³É¼¨£¨0-100£©£º");
+			printf("è¯¥ç§‘ç›®å¾…è€ƒè¯•ï¼Œè¯·è¾“å…¥è€ƒè¯•æˆç»©ï¼ˆ0-100ï¼‰ï¼š");
 			int score = 0;
 			safe_input_int(&score,SCORE_MIN,SCORE_MAX);
 			
 			p->scores[current_subject] = score;
 			if(score>=FAIL_SCORE){
 				p->statuses[current_subject] = STATUS_PASSED;
-				printf("¿¼ÊÔÍ¨¹ı\n");
+				printf("è€ƒè¯•é€šè¿‡\n");
 				if(current_subject<SUBJECT_4 && p->statuses[current_subject+1]==STATUS_UNREGISTERED){
 				p->statuses[current_subject+1] = STATUS_REGISTERED;
-				printf("ÒÑ×Ô¶¯±¨ÃûÏÂÒ»¿ÆÄ¿£º%s\n",subject_names[current_subject+1]);
+				printf("å·²è‡ªåŠ¨æŠ¥åä¸‹ä¸€ç§‘ç›®ï¼š%s\n",subject_names[current_subject+1]);
 			}
 			
 			 }
 			 else{
 			 	p->statuses[current_subject] = STATUS_FAILED;
-			 	printf("¿¼ÊÔÎ´Í¨¹ı£¬ĞèÒª²¹¿¼\n");
+			 	printf("è€ƒè¯•æœªé€šè¿‡ï¼Œéœ€è¦è¡¥è€ƒ\n");
 			 }
 			 break;
 			 
 		case STATUS_FAILED:
-			printf("¸Ã¿ÆÄ¿Î´Í¨¹ı£¬ÊÇ·ñ½øĞĞ²¹¿¼£¿£¨1-ÊÇ 0-·ñ£©");
+			printf("è¯¥ç§‘ç›®æœªé€šè¿‡ï¼Œæ˜¯å¦è¿›è¡Œè¡¥è€ƒï¼Ÿï¼ˆ1-æ˜¯ 0-å¦ï¼‰");
 			safe_input_int(&choice,0,1);
 			if(choice == 1){
-				printf("ÇëÊäÈë²¹¿¼³É¼¨£¨00-100£©£º");
+				printf("è¯·è¾“å…¥è¡¥è€ƒæˆç»©ï¼ˆ00-100ï¼‰ï¼š");
 				safe_input_int(&score,SCORE_MIN,SCORE_MAX);
 				
 				p->scores[current_subject]=score;
 				if(score>FAIL_SCORE){
 					p->statuses[current_subject] = STATUS_PASSED;
-					printf("²¹¿¼Í¨¹ı!\n");
+					printf("è¡¥è€ƒé€šè¿‡!\n");
 					if(current_subject<SUBJECT_4 && p->statuses[current_subject+1]==STATUS_UNREGISTERED){
 						p->statuses[current_subject+1] = STATUS_REGISTERED;
-						printf("ÒÑ×Ô¶¯±¨ÃûÏÂÒ»¿ÆÄ¿£º%s\n",subject_names[current_subject+1]);
+						printf("å·²è‡ªåŠ¨æŠ¥åä¸‹ä¸€ç§‘ç›®ï¼š%s\n",subject_names[current_subject+1]);
 					
 				}
 				
 			}else{
-				printf("²¹¿¼ÈÔÎ´Í¨¹ı,ÇëÖØĞÂ±¨Ãû\n");
+				printf("è¡¥è€ƒä»æœªé€šè¿‡,è¯·é‡æ–°æŠ¥å\n");
 			}
 		} 
 	break; 
