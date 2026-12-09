@@ -7,7 +7,7 @@
 //保存所有学员信息到文件
 
 void save_to_file(Record *head){
-	if(empty(head))return;
+	if(head==NULL)return;
 	
 	FILE *fp = fopen("students.txt","w");
 	if(fp==NULL){
